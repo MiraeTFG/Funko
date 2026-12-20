@@ -1,0 +1,54 @@
+FUNKO ONE PIECE — PREPARADO PARA INSTALAR EN IPHONE
+==================================================
+
+Qué incluye
+-----------
+- La web HTML y el diseño de tu catálogo.
+- Firebase para iniciar sesión, catálogo y colecciones.
+- Manifest e iconos para añadir la web a la pantalla de inicio del iPhone.
+- Service worker para guardar los archivos estáticos de la aplicación y acelerar aperturas posteriores.
+- Firestore sigue siendo la fuente de verdad: los datos y las marcas personales se sincronizan online.
+
+IMPORTANTE: GitHub Pages publica la web en Internet. El ZIP no se puede instalar directamente como app sincronizada en iPhone. Primero hay que publicar la carpeta frontend en GitHub Pages mediante HTTPS.
+
+ANTES DE PUBLICAR
+-----------------
+1. Abre frontend/firebase-config.js.
+2. Comprueba que contiene los valores reales de tu aplicación web Firebase (apiKey, authDomain, projectId, messagingSenderId y appId). No dejes los textos PEGA_AQUI / TU-PROYECTO.
+3. No subas contraseñas, claves privadas ni archivos de credenciales de administrador. La configuración web de Firebase no es una contraseña; la seguridad real depende de Authentication y las reglas de Firestore.
+4. Comprueba que Firestore tiene publicadas las reglas de seguridad del archivo firestore.rules que ya configuraste.
+
+PUBLICAR EN GITHUB PAGES (GRATIS)
+---------------------------------
+1. Entra en https://github.com/ y crea una cuenta o inicia sesión.
+2. Pulsa el + de arriba a la derecha y elige New repository.
+3. Nombre: funko-one-piece. Selecciona Public y pulsa Create repository.
+4. En la página del repositorio, pulsa Add file > Upload files.
+5. Abre la carpeta frontend de este proyecto en el Explorador de Windows.
+6. Selecciona TODOS los archivos y carpetas que hay DENTRO de frontend (index.html, app.js, firebase-config.js, catalog-seed.js, manifest.webmanifest, service-worker.js e icons) y arrástralos a la página de GitHub. No subas la carpeta frontend como una carpeta anidada: index.html debe quedar en la raíz del repositorio.
+7. Escribe un mensaje como "Publicar catálogo Funko" y pulsa Commit changes.
+8. En el repositorio, entra en Settings > Pages.
+9. En Build and deployment, selecciona Deploy from a branch.
+10. En Branch selecciona main y carpeta /(root). Pulsa Save.
+11. Espera a que GitHub Pages publique la web. La dirección será parecida a https://TU-USUARIO.github.io/funko-one-piece/.
+12. Abre esa dirección en Safari del iPhone e inicia sesión.
+
+AÑADIR AL INICIO DEL IPHONE
+---------------------------
+1. Abre la dirección publicada en Safari (no dentro de Chrome ni de una vista integrada).
+2. Pulsa Compartir (cuadrado con flecha hacia arriba).
+3. Desplázate y pulsa Añadir a pantalla de inicio.
+4. Deja el nombre Funko One Piece y pulsa Añadir.
+5. Abre el nuevo icono e inicia sesión.
+
+SINCRONIZACIÓN Y LÍMITES
+------------------------
+- Los cambios de colección se guardan en Firestore por usuario. Usa la misma cuenta en todos tus dispositivos para ver las mismas marcas.
+- Los datos de Firebase requieren conexión a Internet para sincronizarse.
+- El service worker almacena solo archivos estáticos de la web; no guarda credenciales ni respuestas privadas de Firestore.
+- Las imágenes oficiales que se guardan como datos en Firestore siguen sujetas a los límites y cuotas del plan Firebase Spark.
+- El sitio de GitHub Pages será público como página, pero la aplicación debe exigir inicio de sesión para mostrar el catálogo. Mantén las reglas de Firestore publicadas y seguras.
+
+SI CAMBIAS EL HTML MÁS ADELANTE
+--------------------------------
+Sube los archivos modificados al mismo repositorio y confirma los cambios. Si cambias el service-worker.js, aumenta CACHE_NAME (por ejemplo, v2) para renovar la caché en los dispositivos.
